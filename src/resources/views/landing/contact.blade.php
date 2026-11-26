@@ -5,10 +5,5 @@
 @endsection
 @section('content')
     <p>Formulario de contacto.</p>
-    <x-alert type="success" title="¡Listo!" class="mb-4">
-        Los cambios se guardaron correctamente.
-        <x-slot:actions>
-            <a href="{{ route('index') }}" class="underline">Volver</a>
-        </x-slot:actions>
-    </x-alert>
+    <img src="{{ asset('assets/images/mapa.png') }}" alt="Servicio" width="400px">
 @endsection
