@@ -1,24 +1,19 @@
 <!DOCTYPE html>
 <html lang="es">
-<link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
 <head>
     <meta charset="UTF-8">
-    <title>
-        @yield('title')
-    </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title')</title>
+    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
 </head>
 <body>
     <header>
-    @yield('header')
-    @include('_partials.nav')
-</header>
-
+        @yield('header')
+        @include('_partials.nav')
+    </header>
     <main>
         @yield('content')
     </main>
-
-    <footer>
-        <p>Pie de página &copy; 2025</p>
-    </footer>
+    @include('_partials.footer')
 </body>
 </html>
