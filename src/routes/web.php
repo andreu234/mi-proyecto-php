@@ -1,5 +1,15 @@
 <?php
-Route::view('/', 'landing.index')-> name('index');
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UserController;
+use App\Models\User;
+use App\Http\Controllers\RecursoController;
+
+
+Route::get('/recursos', [RecursoController::class, 'index'])->name('recursos.index');
+Route::get('/recursos/create/{id}', [RecursoController::class, 'createForUser'])->name('recursos.createForUser');
+Route::get('/usersWithResources', [UserController::class, 'usersWithResources'])->name('users.withResources');
+Route::get('/filter', [UserController::class, 'filter'])->name('user.filter');
 Route::view('/about', 'landing.about')-> name('about');
 Route::view('/contact', 'landing.contact')-> name('contact');
 Route::view('/services', 'landing.services')-> name('services');
@@ -41,11 +51,11 @@ Route::get('/crear-empleado', function () {
 
     Employee::create([
         'emp_id' => 1,
-        'emp_firstname' => 'Juan',
-        'emp_lastname' => 'García López',
-        'emp_birth_date' => '1995-05-15',
-        'emp_hire_date' => '2025-09-01',
-        'salary' => 1800.50
+        'emp_firstname' => 'Andreu',
+        'emp_lastname' => 'Salvador GRanell',
+        'emp_birth_date' => '29-09-2006',
+        'emp_hire_date' => '02-09-2026',
+        'salary' => 2000.50
     ]);
 
     return 'Empleado creado correctamente';
