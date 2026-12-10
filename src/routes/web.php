@@ -10,9 +10,11 @@ Route::get('/recursos', [RecursoController::class, 'index'])->name('recursos.ind
 Route::get('/recursos/create/{id}', [RecursoController::class, 'createForUser'])->name('recursos.createForUser');
 Route::get('/usersWithResources', [UserController::class, 'usersWithResources'])->name('users.withResources');
 Route::get('/filter', [UserController::class, 'filter'])->name('user.filter');
+Route::get('/createUser', [UserController::class, 'create'])->name('user.index');
 Route::view('/about', 'landing.about')-> name('about');
 Route::view('/contact', 'landing.contact')-> name('contact');
 Route::view('/services', 'landing.services')-> name('services');
+Route::view('/', 'landing.index')-> name('index');
 
 use App\Models\Note;
 Route::get('/crear-nota', function () {
