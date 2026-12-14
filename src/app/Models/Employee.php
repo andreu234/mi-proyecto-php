@@ -22,4 +22,13 @@ class Employee extends Model
         'emp_hire_date',
         'salary'
     ];
+
+    protected function casts(): array
+{
+    return [
+        'emp_birth_date' => 'date',
+        'emp_hire_date'  => 'date',
+        'salary'         => 'float',
+    ];
+}
 }
